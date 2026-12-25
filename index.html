@@ -290,9 +290,30 @@
     /* SCROLL ANIMATION */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* SEASONAL BANNER: to remove, delete this block and the .season-banner div below <body> */
+    :root { --banner-h: 52px; }
+    html { scroll-padding-top: var(--banner-h); }
+    .season-banner {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: var(--banner-h);
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; align-content: center;
+      column-gap: 0.4em; padding: 0 1rem; text-align: center;
+      background: var(--orange); color: var(--text);
+      font-family: 'Fredoka One', cursive; font-size: 1.35rem; line-height: 1.2;
+    }
+    nav { top: var(--banner-h); }
+    .mobile-menu { top: calc(64px + var(--banner-h)); }
+    .hero { padding-top: calc(7rem + var(--banner-h)); }
+    @media (max-width: 640px) {
+      :root { --banner-h: 64px; }
+      .season-banner { font-size: 1.2rem; }
+      .hero { padding-top: calc(5rem + var(--banner-h)); }
+    }
   </style>
 </head>
 <body>
+
+<!-- SEASONAL BANNER -->
+<div class="season-banner" role="note"><span>Closed for the season.</span> <span>See you in the Spring</span></div>
 
 <!-- NAV -->
 <nav id="navbar">
@@ -871,3 +892,7 @@
   revealEls.forEach(el => observer.observe(el));
 
   // SMOOTH
+
+</script>
+</body>
+</html>
